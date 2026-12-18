@@ -7,6 +7,11 @@
     "dsh": "^0.3.0-rc.3"
   },
   "description": "Huawei-style red-petal flower mark and HUAWEI wordmark for DeepSeek Harness, blank-session slogan/badge, an original eight-state animated cartoon Wolf Warrior mascot inspired by the user's reference photo, and a faithful MIT-attributed composer-weather effect with session-aware auto mode (idle snow, thinking/notification/error rain, working/conducting/happy warwolf, sleeping off) plus manual auto/snow/rain/warwolf/off choices. Warwolf draws low-alpha flames and a cartoon hero who runs, leaps, fires bursts and raises a five-star red flag inside a shallow strip above the composer; it is click-through, paints nothing inside the card and hides when reading history. Also swaps desktop app, tray and taskbar icons.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GDUT-Kyle/dsh-huawei-style.git"
+  },
+  "homepage": "https://github.com/GDUT-Kyle/dsh-huawei-style#readme",
   "scripts": {
     "build": "node scripts/build.mjs",
     "preview": "node scripts/build_mascot_preview.mjs && node scripts/build_warwolf_preview.mjs",

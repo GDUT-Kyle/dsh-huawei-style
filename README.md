@@ -2,21 +2,23 @@
 
 给 **DeepSeek Harness（DSH）** 的华为主题插件：把侧栏与空白会话首页换成华为品牌视觉，把应用/任务栏/托盘图标换成华为图标，并在输入框上方加入「战狼」卡通吉祥物与可随会话状态自动切换的天气动效。
 
-> 仓库地址：<http://192.168.3.26:6060/zhaojiajun/dsh-huawei-style>
+> GitHub：<https://github.com/GDUT-Kyle/dsh-huawei-style> · 内网 GitLab 镜像：<http://192.168.3.26:6060/zhaojiajun/dsh-huawei-style>
 
 ---
 
 ## 给 Agent 的一句话安装（复制即用）
 
-> 请帮我安装 DeepSeek Harness 的华为主题插件 `dsh-huawei-style`：先把 `http://192.168.3.26:6060/zhaojiajun/dsh-huawei-style.git` clone 到本地目录并记住它的绝对路径，再用 `plugin_manager` 的 `install_bundle`（`target` 传该绝对路径）安装并启用，确认插件加载生效后告诉我结果。
+> 请帮我安装 DeepSeek Harness 的华为主题插件 `dsh-huawei-style`：先把 `https://github.com/GDUT-Kyle/dsh-huawei-style.git` clone 到本地目录并记住它的绝对路径，再用 `plugin_manager` 的 `install_bundle`（`target` 传该绝对路径）安装并启用，确认插件加载生效后告诉我结果。
 
 Agent 会用到 `plugin_manager`；DSH 若提示授权，请给 **Full access** 或确认安装。安装完成后不需要再执行构建命令：仓库根目录已经包含可直接安装的 `package.json`、`index.js`、`client.js` 与资源文件。
 
 ### 手动安装 / 备用方式
 
 ```powershell
-git clone http://192.168.3.26:6060/zhaojiajun/dsh-huawei-style.git
+git clone https://github.com/GDUT-Kyle/dsh-huawei-style.git
 ```
+
+内网环境也可使用 GitLab 镜像：`git clone http://192.168.3.26:6060/zhaojiajun/dsh-huawei-style.git`。
 
 1. 在 DSH 中打开 **插件（Plugins）→ 添加插件 / Add plugin**，选择刚克隆的目录（例如 `~/dsh-huawei-style`）。
 2. 启用插件，等待客户端热更新完成（首次切换时页面可能有几秒短暂空白）；若没有立即出现，重新打开 DSH。
