@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Huawei-style branding",
+    "description": "Replaces the sidebar brand mark and blank-session hero mark with a Huawei-style red-petal flower and HUAWEI wordmark, changes the hero slogan to 「构建万物互联的智能世界」 and the preview badge to 「遥遥领先」, and adds an original eight-state animated cartoon Wolf Warrior mascot inspired by the user's Wu Jing reference photo (idle, thinking, working, conducting subagents, waiting for your action, error, happy, sleeping). Above the composer it reproduces the MIT-attributed dsh-composer-weather effect with session-aware auto mode as the default: idle→snow, thinking/notification/error→rain, working/conducting/happy→warwolf, sleeping→off. A settings card can pin auto, snow, rain, warwolf, or off. Warwolf draws low-alpha flames, embers and a cartoon hero who runs, leaps, fires bursts, raises a five-star red flag and charges off inside a shallow strip about 56px above the composer; it is click-through, paints nothing inside the composer card, and hides when reading older messages. Off leaves the interface unchanged. It also swaps the desktop app, tray, and taskbar icons. Interface marks use UI slots and adapt the wordmark color to the active theme; app and tray resource icons take effect on the next launch, while taskbar icons update live when the plugin is enabled."
+  }
+}

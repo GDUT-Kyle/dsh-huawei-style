@@ -1,0 +1,12 @@
+# Generated build / test / capture artifacts
+build/
+dist/
+node_modules/
+__pycache__/
+*.pyc
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

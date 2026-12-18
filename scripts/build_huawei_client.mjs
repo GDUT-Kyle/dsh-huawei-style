@@ -1,0 +1,23 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const root = join(here, '..');
+const src = join(root, 'src');
+const template = readFileSync(join(src, 'client-huawei.template.js'), 'utf8');
+const mascotArt = readFileSync(join(src, 'mascot-art.js'), 'utf8');
+const weatherRuntime = readFileSync(join(src, 'weather-runtime.js'), 'utf8');
+const warwolfArt = readFileSync(join(src, 'warwolf-art.js'), 'utf8');
+const mark = `data:image/png;base64,${readFileSync(join(root, 'assets', 'huawei-mark.png')).toString('base64')}`;
+const wordmark = `data:image/png;base64,${readFileSync(join(root, 'assets', 'huawei-wordmark.png')).toString('base64')}`;
+let output = template.replaceAll('__MARK_DATA_URI__', () => mark).replaceAll('__WORDMARK_DATA_URI__', () => wordmark);
+if (!output.includes('__MASCOT_ART__')) throw new Error('mascot placeholder missing from template');
+output = output.replace('__MASCOT_ART__', () => mascotArt);
+if (output.includes('__MASCOT_ART__')) throw new Error('mascot placeholder was not fully replaced');
+if (!output.includes('__WEATHER_ART__')) throw new Error('weather placeholder missing from template');
+output = output.replace('__WEATHER_ART__', () => warwolfArt + '\n' + weatherRuntime);
+if (output.includes('__WEATHER_ART__')) throw new Error('weather placeholder was not fully replaced');
+writeFileSync(join(root, 'client.js'), output);
+console.log(`client.js ${Buffer.byteLength(output)} bytes, sha256 ${createHash('sha256').update(output).digest('hex').toUpperCase()}`);

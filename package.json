@@ -1,0 +1,47 @@
+{
+  "name": "dsh-huawei-style",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "dsh": "^0.3.0-rc.3"
+  },
+  "description": "Huawei-style red-petal flower mark and HUAWEI wordmark for DeepSeek Harness, blank-session slogan/badge, an original eight-state animated cartoon Wolf Warrior mascot inspired by the user's reference photo, and a faithful MIT-attributed composer-weather effect with session-aware auto mode (idle snow, thinking/notification/error rain, working/conducting/happy warwolf, sleeping off) plus manual auto/snow/rain/warwolf/off choices. Warwolf draws low-alpha flames and a cartoon hero who runs, leaps, fires bursts and raises a five-star red flag inside a shallow strip above the composer; it is click-through, paints nothing inside the card and hides when reading history. Also swaps desktop app, tray and taskbar icons.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/build_mascot_preview.mjs && node scripts/build_warwolf_preview.mjs",
+    "test": "node tests/test_mascot_component.mjs",
+    "test:fixture": "node scripts/run_fixture_test.mjs",
+    "pack": "python scripts/build_zip.py"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.png"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "assets",
+    "icon.png",
+    "README.md",
+    "LICENSE-dsh-composer-weather.txt"
+  ],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-session-status"
+      ]
+    }
+  }
+}
